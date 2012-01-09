@@ -2,4 +2,4 @@ Welcome to the nodemud wiki!
 
 ## Getting started
 
-* [Building](Building)
+* [Building](https://github.com/shawncplus/nodemud/wiki/Building)
