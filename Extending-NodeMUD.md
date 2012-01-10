@@ -51,7 +51,7 @@ Here is an example staged event:
 
 		// the gen_* functions are helpers to generate indeed other helpers
 		// that make dealing with staged events easier
-		var next   = gen_next('login');
+		var next   = gen_next('forge');
 		var repeat = gen_repeat(arguments, next);
 
 		// These methods may not actually exist, it is just an example
