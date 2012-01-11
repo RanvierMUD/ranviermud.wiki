@@ -8,14 +8,6 @@ Here's a quick intro in how to build areas, npcs and their respective scripts.
         areas/   - Area/room files
         npcs/    - Mob files
         objects/ - Any items in the game
-    scripts/
-        rooms/
-        npcs/
-        objects/
-        behaviors/
-            objects/
-            rooms/
-            npcs/
 
 ## Areas
 
