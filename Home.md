@@ -3,3 +3,4 @@
 * [Building](https://github.com/shawncplus/ranviermud/wiki/Building) - How to build areas, mobs, and objects.
 * [Scripting](https://github.com/shawncplus/ranviermud/wiki/Scripting) - How to create and add scripts and behaviors to your rooms, npcs and items.
 * [Extending](https://github.com/shawncplus/ranviermud/wiki/Extending) - Adding new commands and events
+* [Localization](https://github.com/shawncplus/ranviermud/wiki/Localization) - Localizing your output
