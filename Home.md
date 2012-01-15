@@ -4,3 +4,4 @@
 * [Scripting](https://github.com/shawncplus/ranviermud/wiki/Scripting) - How to create and add scripts and behaviors to your rooms, npcs and items.
 * [Extending](https://github.com/shawncplus/ranviermud/wiki/Extending) - Adding new commands and events
 * [Localization](https://github.com/shawncplus/ranviermud/wiki/Localization) - Localizing your output
+* [Skills and Affects](https://github.com/shawncplus/ranviermud/wiki/Skills-and-Affects) - Create skills and affects
