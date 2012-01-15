@@ -5,3 +5,4 @@
 * [Extending](https://github.com/shawncplus/ranviermud/wiki/Extending) - Adding new commands and events
 * [Localization](https://github.com/shawncplus/ranviermud/wiki/Localization) - Localizing your output
 * [Skills and Affects](https://github.com/shawncplus/ranviermud/wiki/Skills-and-Affects) - Create skills and affects
+* [Events](https://github.com/shawncplus/ranviermud/wiki/Events) - Currently implemented events that you can hook into for things like affect cooldowns. Also contains describes the events which level players up/give out experience/etc.
