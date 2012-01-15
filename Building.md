@@ -29,16 +29,16 @@ Having multiple rooms files is completely optional and only serves to help you l
 The manifest describes the area, currently it only has two attributes: the title, and the suggested level range.
 
 Example:
-
+```yaml
     test:
       title: 'Test Area'
       suggested_range: '1-99'
-
+```
 The key (test:) must be unique across all areas.
 
 ### Rooms
 As mentioned above having multiple rooms files is optional, however each room file will follow the following structure:
-
+```yaml
     -
       title: 'Test'
       location: 1
@@ -54,7 +54,7 @@ As mentioned above having multiple rooms files is optional, however each room fi
           leave_message:
             en: ' climbs up the ladder.'
             es: ' climbs up the ladder. ES'
-
+```
 Each room is an entry in the array of rooms (as noted by the -, take a look at a YML reference for more detai ls.) It then consists of the required fields title, description, location, and the optional fields script and  exits. Title and description are self explanatory except for localization (See Localization section of the w iki.) Location you can think of as the vnum, this must be unique across all rooms. See the [Scripting](https://github.com/shawncplus/ranviermud/wiki/Scripting) section for more details, but suffice it to say this is going to be a filename of a file living in scripts/rooms/.
 
 
@@ -63,7 +63,7 @@ Exits is an array inside of the room each entry describing an exit. Each consist
 ## Mobiles
 
 Mob definitions are very similar to room definitions aside from some different keys. Here is an example mob:
-
+```yaml
     -
       vnum: 1
       room: 2
@@ -77,13 +77,13 @@ Mob definitions are very similar to room definitions aside from some different k
       description:
         en: 'Dressed in militia regalia, the weathered guard eyes you carefully.'
         es: 'ES-Dressed in militia regalia, the weathered guard eyes you carefully.'
-
+```
 There are 3 required keys: keywords, short_description, and vnum. Vnum is, like the room, the vnum; it must b e unique across all mobs. Keywords is a list of keywords the mob can be identified by, due to localization pl ayers in different locales can use different keywords. `short_description` is what is shown to players when t hey `look` in a room but not directly at the mob. `description` is the long description and is seen when a pl ayer looks directly at the mob. `script` is exactly like for rooms except the file will live in scripts/npcs/ . `room` is the room location that the mob is standing in.
 
 ## Objects
 
 Objects are slightly unique in that it is completely fine to have multiple copies of the same item. Aside fro m that they are almost identical to npcs. Here is an example item file named 1-sword.yml:
-
+```yaml
      - &longsword
          vnum: 1
          short_description:
@@ -98,7 +98,7 @@ Objects are slightly unique in that it is completely fine to have multiple copie
          room: 1
          behaviors: "wieldable"
      - *longsword
-
+```
 Now, there is some YML voodoo going on here so let's explain that. The - starts another array entry just like npcs except that there's `&longsword` after it, this defines an anchor or alias which we can use to refer ba ck to it later. So here we define a longsword, then make a copy of it so two longswords will exist in the same room but will be treated separately (each item can be picked up separately/etc.) The keys not shown here ar e `is_npc_held`, `inventory`, and `container`. If you want this item to load in an mob's inventory you would  add two lines: `is_npc_held: true`, and `inventory: mob-vnum-here`. You don't need to define a type for items because it can all be handled by listeners or other handlers. Example: `look in item`, would simply check if any other items have `container` set to this items uuid (see the scripting section.) or `wield item` would be a listener which returns a boolean whether or not the item can be wielded and also do anything else you want, sa y send the player a message or activate an affect, etc. See also `behaviors` in the scripting guide.
 
 ## Hotbooting your changes
