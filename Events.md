@@ -27,7 +27,7 @@ This is a very quick and dirty guide to the currently implemented events that yo
 ## Item Events
 * `wield`
     - **Arguments**
-        * `room` - a `Room` instead of room the weapon is in
+        * `room` - a `Room` instance of room the weapon is in
         * `player` - The player wielding the weapon
         * `players` - All players (In case you want to broadcast a message to the room or something)
     - This is triggered whenever a player uses the `wield` command and targets an item in their inventory. The `wieldable` behavior has basic implementations of this but you can certainly attach your own to the item (See the Scripting section)
