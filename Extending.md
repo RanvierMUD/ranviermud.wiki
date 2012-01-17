@@ -2,26 +2,33 @@ This page will go over how to extend the codebase: adding new commands, new even
 
 ## Commands
 
-Commands for the game are in src/commands.js in the `Commands` object. The property you'll be concerned with is `Commands.player_commands`, this is what you'll add to to give players more commands.
+Commands for the game are added by making a new file in `commands/`. Seriously, that's it. The name of the file (minus the .js) will be what the player types.
 
 ### Format of a command
 
-An example command would look something like this
+An example command for a `who` command would look something like this and be placed in the file `commands/who.js`.
 
 ```javascript
-	who: function (args, player)
-	{
-		players.each(function (p) {
-			player.say(p.getName());
-		});
-	},
+    exports.command = function (rooms, items, players, npcs, Commands)
+    {
+        return function (args, player)
+        {
+            players.each(function (p) {
+                player.say(p.getName());
+            });
+        };
+    };
 ```
 
-Each function takes two arguments: args and player. `args` is the string of whatever they typed after the command, it's a string instead of an array just for flexibility's sake; you can split it and tokenize it however you choose. `player` is the player that executed the command. Also available to each function is 4 "globals" for lack of a better term: npcs, rooms, items, and players. Each corresponds to the entire set of loaded respective entities. As you can see above I can iterate over every connected player, there is an equivalent method for all of the "globals" though you can refer to each class individually for other methods (E.g., `players.broadcast`.) If your command returns false it will indicate to the user that it's an invalid command, this may be useful if you want to do authentication for a user's role when executing the command to obscure its existence to a player without permissions.
+The `exports.command` will be a function that takes 5 parameters, each of which correspond to the game state objects (rooms is all of the rooms, players are all connected players, etc.) except Commands which is simply the Commands object itself if you need to manipulate it for some reason. This function closes over the command's actual functionality.
+
+The function takes two arguments: args and player. `args` is the string of whatever they typed after the command, it's a string instead of an array just for flexibility's sake; you can split it and tokenize it however you choose. `player` is the player that executed the command. Also available to each function is 4 "globals" for lack of a better term: npcs, rooms, items, and players. Each corresponds to the entire set of loaded respective entities. As you can see above I can iterate over every connected player, there is an equivalent method for all of the "globals" though you can refer to each class individually for other methods (E.g., `players.broadcast`.) If your command returns false it will indicate to the user that it's an invalid command, this may be useful if you want to do authentication for a user's role when executing the command to obscure its existence to a player without permissions.
+
+See some of the built-in commands distributed in `commands/` for more examples of localization, searching for items in the room, etc.
 
 ### Aliasing
 
-You'll notice that after the end of the definition for the Commands object there is a few examples of aliasing. This may be changed in the future to not be required but for not if you want the player to be able to type `l` instead of `look` it'll have to be done via aliasing. Simply `alias('alias', 'target_command');`.
+You'll notice that after the end of the definition for the Commands object there is a few examples of aliasing. This may be changed in the future to not be required but for not if you want the player to be able to type `l` instead of `look` it'll have to be done via aliasing. Simply `alias('alias', 'target_command');`. This is done in `src/commands.js`, not in the command file itself. (Yeah, I know it sucks, I'll fix it really soon)
 
 ## Events
 
