@@ -11,6 +11,6 @@
 
 ### Coding standards
 
-Brace Style: OTBS
-Indentation: Tabs for indentation, spaces for alignment (Aside from YAML, yaml is spaces only)
-Commenting: Docblocks required, comment non-obvious code
+Brace Style: OTBS  
+Indentation: Tabs for indentation, spaces for alignment (Aside from YAML, yaml is spaces only)  
+Commenting: Docblocks required, comment non-obvious code  
