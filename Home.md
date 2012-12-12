@@ -14,3 +14,12 @@
 Brace Style: OTBS  
 Indentation: Tabs for indentation, spaces for alignment (Aside from YAML, yaml is spaces only)  
 Commenting: Docblocks required, comment non-obvious code  
+
+### Steps
+
+1. Send me a pull request detailing what your change does
+2. I'll code review it and comment on it
+3. Update your code accordingly if I left comments
+4. Resubmit the pull request
+5. ???
+6. Open source profit
