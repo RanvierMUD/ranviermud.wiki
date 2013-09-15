@@ -78,11 +78,11 @@ Mob definitions are very similar to room definitions aside from some different k
         en: 'Dressed in militia regalia, the weathered guard eyes you carefully.'
         es: 'ES-Dressed in militia regalia, the weathered guard eyes you carefully.'
 ```
-There are 3 required keys: keywords, short_description, and vnum. Vnum is, like the room, the vnum; it must b e unique across all mobs. Keywords is a list of keywords the mob can be identified by, due to localization pl ayers in different locales can use different keywords. `short_description` is what is shown to players when t hey `look` in a room but not directly at the mob. `description` is the long description and is seen when a pl ayer looks directly at the mob. `script` is exactly like for rooms except the file will live in scripts/npcs/ . `room` is the room location that the mob is standing in.
+There are 3 required keys: keywords, short_description, and vnum. Vnum is, like the room, the vnum; it must b e unique across all mobs. Keywords is a list of keywords the mob can be identified by, due to localization players in different locales can use different keywords. `short_description` is what is shown to players when t hey `look` in a room but not directly at the mob. `description` is the long description and is seen when a player looks directly at the mob. `script` is exactly like for rooms except the file will live in scripts/npcs/ . `room` is the room location that the mob is standing in.
 
 ## Objects
 
-Objects are slightly unique in that it is completely fine to have multiple copies of the same item. Aside fro m that they are almost identical to npcs. Here is an example item file named 1-sword.yml:
+Objects are slightly unique in that it is completely fine to have multiple copies of the same item. Aside from that they are almost identical to npcs. Here is an example item file named 1-sword.yml:
 ```yaml
      - &longsword
          vnum: 1
