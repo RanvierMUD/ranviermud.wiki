@@ -77,8 +77,9 @@ Mob definitions are very similar to room definitions aside from some different k
       description:
         en: 'Dressed in militia regalia, the weathered guard eyes you carefully.'
         es: 'ES-Dressed in militia regalia, the weathered guard eyes you carefully.'
+      max_load: 1
 ```
-There are 3 required keys: keywords, short_description, and vnum. Vnum is, like the room, the vnum; it must b e unique across all mobs. Keywords is a list of keywords the mob can be identified by, due to localization players in different locales can use different keywords. `short_description` is what is shown to players when t hey `look` in a room but not directly at the mob. `description` is the long description and is seen when a player looks directly at the mob. `script` is exactly like for rooms except the file will live in scripts/npcs/ . `room` is the room location that the mob is standing in.
+There are 3 required keys: keywords, short_description, and vnum. Vnum is, like the room, the vnum; it must b e unique across all mobs. Keywords is a list of keywords the mob can be identified by, due to localization players in different locales can use different keywords. `short_description` is what is shown to players when t hey `look` in a room but not directly at the mob. `description` is the long description and is seen when a player looks directly at the mob. `script` is exactly like for rooms except the file will live in scripts/npcs/ . `room` is the room location that the mob is standing in. max_load: 1 is the max number of this mob to spawn in this location.
 
 ## Objects
 
