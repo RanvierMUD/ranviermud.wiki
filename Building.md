@@ -1,4 +1,3 @@
-#Building
 
 Here's a quick intro in how to build areas, npcs and their respective scripts.
 
